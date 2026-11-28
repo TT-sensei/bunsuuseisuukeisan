@@ -32,9 +32,9 @@ h1{font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:.03em;}
 
 /* ---- トップ画面 ---- */
 .hero-wrap{text-align:center;margin-bottom:6px;}
-.hero-img{height:270px;max-width:100%;object-fit:contain;}
+.hero-img{height:190px;max-width:100%;object-fit:contain;}
 .entrance-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;}
-.entrance-card{text-align:left;padding:20px 22px;border-radius:18px;border:2.5px solid #ccc;background:#fff;cursor:pointer;font-family:inherit;transition:transform .1s, box-shadow .1s;}
+.entrance-card{text-align:left;padding:16px 20px;border-radius:18px;border:2.5px solid #ccc;background:#fff;cursor:pointer;font-family:inherit;transition:transform .1s, box-shadow .1s;}
 .entrance-card:active{transform:scale(.98);}
 .entrance-card h2{font-size:1.35rem;font-weight:700;margin-bottom:6px;}
 .entrance-card p{font-size:.95rem;line-height:1.7;color:#455a64;}
@@ -44,10 +44,27 @@ h1{font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:.03em;}
 .ec-quiz{border-color:var(--green);background:var(--green-tint);}
 .ec-quiz h2{color:var(--green);}
 .ec-quiz .card-hi{color:var(--amber);}
+.ec-practice{border-color:#f9a825;background:#fff8e1;}
+.ec-practice h2{color:var(--amber);}
+.ec-review{border-color:#8e24aa;background:#f3e5f5;}
+.ec-review h2{color:#6a1b9a;}
+.ec-review .card-hi{color:#6a1b9a;}
+.ec-review.is-empty{border-color:#bdbdbd;background:#f7f7f7;opacity:.7;}
+.ec-review.is-empty h2{color:#78909c;}
+.ec-review.is-empty .card-hi{color:#78909c;}
+.entrance-card:disabled{cursor:default;}
+.entrance-card:disabled:active{transform:none;}
+.top-stats{margin-top:12px;text-align:center;font-size:.92rem;font-weight:700;color:#546e7a;min-height:20px;}
+.bridge-btn{display:block;margin:8px auto 0;padding:10px 30px;font-size:1.05rem;font-weight:700;border:none;border-radius:14px;background:var(--green);color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 3px 10px rgba(46,125,50,.3);min-height:52px;}
+.bridge-btn:active{transform:scale(.97);}
+#screen-learn .explanation-card{padding:11px 16px 12px;}
+.p-result{text-align:center;padding:4px 0;}
+.p-result h2{font-size:1.4rem;font-weight:700;color:var(--blue-dark);margin-bottom:.6rem;}
+
 @media (max-width:700px){.entrance-cards{grid-template-columns:1fr;}}
 
 /* ---- ナビキャラ案内 ---- */
-.guide-row{display:flex;align-items:center;gap:12px;background:#f4f9fd;border:1.5px solid var(--card-bd);border-radius:16px;padding:9px 16px;margin-top:10px;text-align:left;}
+.guide-row{display:flex;align-items:center;gap:12px;background:#f4f9fd;border:1.5px solid var(--card-bd);border-radius:16px;padding:8px 16px;margin-top:6px;text-align:left;}
 .guide-row img{width:50px;height:50px;border-radius:50%;object-fit:cover;background:#fff;flex-shrink:0;}
 .guide-name{font-size:.8rem;font-weight:700;color:var(--blue-dark);display:block;margin-bottom:2px;}
 .guide-bubble p{font-size:.98rem;line-height:1.6;color:var(--ink);}
@@ -61,13 +78,13 @@ h1{font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:.03em;}
 .quit-btn{padding:8px 16px;font-size:.88rem;font-weight:700;border:2px solid #b0bec5;border-radius:999px;background:#fff;color:#78909c;cursor:pointer;font-family:inherit;}
 
 /* ---- 学習モード切替 ---- */
-.mode-switch{display:flex;gap:10px;margin-bottom:.85rem;}
+.mode-switch{display:flex;gap:10px;margin-bottom:.55rem;}
 .mode-btn{flex:1;padding:13px 8px;font-size:1.05rem;font-weight:700;border:2.5px solid #ccc;border-radius:14px;background:#f0f0f0;color:#888;cursor:pointer;transition:all .15s;font-family:inherit;min-height:52px;}
 .mode-btn.active-mul{background:var(--blue-tint);color:var(--blue-dark);border-color:var(--blue);}
 .mode-btn.active-div{background:var(--green-tint);color:var(--green);border-color:#66bb6a;}
 
 /* ---- 数字入力 ---- */
-.controls-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:.8rem;flex-wrap:wrap;}
+.controls-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:.5rem;flex-wrap:wrap;}
 .fraction-box{display:flex;flex-direction:column;align-items:center;gap:4px;}
 .frac-line{width:56px;height:2.5px;background:var(--ink);border-radius:2px;}
 .num-input{width:56px;height:50px;font-size:1.4rem;font-weight:700;text-align:center;border:2px solid #ccc;border-radius:10px;background:#fafafa;color:var(--ink);font-family:inherit;-moz-appearance:textfield;transition:border-color .15s;}
@@ -79,7 +96,7 @@ h1{font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:.03em;}
 .result-num-mul{color:var(--blue-dark);}.result-num-div{color:var(--green);}
 
 /* ---- 面積図 ---- */
-.visual-area{margin-bottom:.8rem;min-height:60px;}
+.visual-area{margin-bottom:.45rem;min-height:60px;}
 .squares-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
 .unit-sq{display:grid;border:2.5px solid #7f8c8d;border-radius:8px;overflow:hidden;position:relative;flex-shrink:0;}
 .cell{border:.5px solid #d0d0d0;background:#f5f7fa;transition:background .15s;}
@@ -230,12 +247,22 @@ h1{font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:.03em;}
       <h2>しくみを学ぶ</h2>
       <p>数を変えると図と答えがすぐに変わるよ。かけ算とわり算のしくみを、図と解説でたしかめよう。</p>
     </button>
+    <button class="entrance-card ec-practice" onclick="startPractice()">
+      <h2>れんしゅう</h2>
+      <p>タイマーなしで、1問ずつゆっくりとこう。まちがえた問題は「とっくん」にのこるよ。</p>
+    </button>
     <button class="entrance-card ec-quiz" onclick="showScreen('quiz')">
       <h2>60秒チャレンジ</h2>
-      <p>× と ÷ の問題がランダムに出るよ。60秒で何問とけるかな？約分ボーナスもあるよ。</p>
+      <p>60秒の腕試し！× と ÷ の問題がランダムに出るよ。何問とけるかな？約分ボーナスもあるよ。</p>
       <div class="card-hi" id="top-hiscore"></div>
     </button>
+    <button class="entrance-card ec-review is-empty" id="card-review" onclick="startReview()" disabled>
+      <h2>とっくん（まちがい直し）</h2>
+      <p id="review-desc">まちがえた問題が出たら、ここでときなおせるよ。</p>
+      <div class="card-hi" id="review-count">まちがいは ないよ</div>
+    </button>
   </div>
+  <div class="top-stats" id="top-stats"></div>
 </div>
 
 <!-- ========== 学ぶ画面 ========== -->
@@ -262,6 +289,7 @@ h1{font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:.03em;}
     </div>
     <div class="visual-area"><div class="squares-wrap" id="squares"></div></div>
     <div class="explanation-card" id="exp-card"></div>
+    <button class="bridge-btn" onclick="startPracticeFromLearn()">この数で れんしゅうする</button>
     <div class="guide-row">
       <img id="learn-navi-img" src="https://tt-sensei.github.io/navi-character-/assets/web/characters/kai/expressions/01-normal-smile.webp" alt="かい">
       <div class="guide-bubble">
@@ -401,6 +429,92 @@ h1{font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:.03em;}
   </div>
 </div>
 
+<!-- ========== れんしゅう／とっくん画面 ========== -->
+<div class="card" id="screen-practice" style="display:none">
+  <div id="p-playing">
+    <div class="screen-head">
+      <h2 id="p-title">れんしゅう</h2>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="score-chip chip-score" id="p-progress">1 / 10 問目</div>
+        <button class="quit-btn" onclick="quitPractice()">やめる</button>
+      </div>
+    </div>
+    <div class="quiz-main">
+      <div class="quiz-left">
+        <div class="quiz-q">
+          <div class="quiz-q-expr" id="p-expr"></div>
+        </div>
+        <div class="ans-row">
+          <div class="fraction-box">
+            <input class="ans-input" id="p-ans-n" type="number" min="1" max="200" inputmode="numeric" placeholder="？">
+            <div class="frac-line" style="width:70px;margin:2px 0"></div>
+            <input class="ans-input" id="p-ans-d" type="number" min="1" max="200" inputmode="numeric" placeholder="？">
+          </div>
+          <button class="submit-btn" id="p-submit" onclick="submitPractice()">こたえる</button>
+        </div>
+        <div class="feedback-area" id="p-feedback-area">
+          <img id="p-navi-img" src="https://tt-sensei.github.io/navi-character-/assets/web/characters/kai/expressions/01-normal-smile.webp" alt="かい">
+          <div class="feedback-text" id="p-feedback"></div>
+        </div>
+        <!-- 約分カード -->
+        <div class="yakubun-card" id="p-yak-card">
+          <div class="yak-title">約分できるよ！まだいける？</div>
+          <div class="yakubun-row">
+            <div class="yak-frac">
+              <span id="p-yak-show-n">?</span>
+              <div class="yak-frac-line"></div>
+              <span id="p-yak-show-d">?</span>
+            </div>
+            <span style="font-size:1.3rem;color:#e65100;font-weight:700">＝</span>
+            <div class="fraction-box">
+              <input class="yak-input" id="p-yak-n" type="number" min="1" max="200" inputmode="numeric" placeholder="？">
+              <div class="yak-frac-line" style="width:58px;margin:2px 0"></div>
+              <input class="yak-input" id="p-yak-d" type="number" min="1" max="200" inputmode="numeric" placeholder="？">
+            </div>
+            <button class="yak-btn" id="p-yak-btn" onclick="submitPracticeYakubun()">かくにん</button>
+          </div>
+          <div class="yak-fb" id="p-yak-fb"></div>
+        </div>
+        <button class="next-btn hidden" id="p-next" onclick="nextPractice()">つぎの問題へ</button>
+      </div>
+      <div class="quiz-side">
+        <div class="numpad">
+            <button type="button" class="np-btn" onclick="tapNum('1')">1</button>
+            <button type="button" class="np-btn" onclick="tapNum('2')">2</button>
+            <button type="button" class="np-btn" onclick="tapNum('3')">3</button>
+            <button type="button" class="np-btn" onclick="tapNum('4')">4</button>
+            <button type="button" class="np-btn" onclick="tapNum('5')">5</button>
+            <button type="button" class="np-btn" onclick="tapNum('6')">6</button>
+            <button type="button" class="np-btn" onclick="tapNum('7')">7</button>
+            <button type="button" class="np-btn" onclick="tapNum('8')">8</button>
+            <button type="button" class="np-btn" onclick="tapNum('9')">9</button>
+            <button type="button" class="np-btn op" onclick="tapBack()">⌫</button>
+            <button type="button" class="np-btn" onclick="tapNum('0')">0</button>
+            <button type="button" class="np-btn op" onclick="tapNextField()">次</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- れんしゅう／とっくんの結果 -->
+  <div class="p-result" id="p-result" style="display:none">
+    <h2 id="p-res-title">れんしゅうの けっか</h2>
+    <div class="result-big" id="p-res-big">0 / 10 問</div>
+    <div class="guide-row result-guide">
+      <img id="p-res-navi-img" src="https://tt-sensei.github.io/navi-character-/assets/web/characters/kai/expressions/02-happy.webp" alt="かい">
+      <div class="guide-bubble">
+        <span class="guide-name">かい</span>
+        <p id="p-res-navi-text">よくがんばったね。</p>
+      </div>
+    </div>
+    <div class="result-detail" id="p-res-detail"></div>
+    <button class="start-btn" id="p-res-again" onclick="restartPractice()">もう一度</button>
+    <div style="margin-top:10px;">
+      <button class="back-btn" onclick="showScreen('top')">トップへもどる</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://tt-sensei.github.io/edu-effects/js/edu-effects.js"></script>
 <script>
 /* ============================================================
@@ -495,6 +609,7 @@ function showScreen(name){
   document.getElementById('screen-top').style.display=name==='top'?'':'none';
   document.getElementById('screen-learn').style.display=name==='learn'?'':'none';
   document.getElementById('screen-quiz').style.display=name==='quiz'?'':'none';
+  document.getElementById('screen-practice').style.display=name==='practice'?'':'none';
   if(name==='quiz') backToQuizStart();
   if(name==='top') refreshTopHi();
   window.scrollTo(0,0);
@@ -502,6 +617,7 @@ function showScreen(name){
 function refreshTopHi(){
   const h=parseInt(localStorage.getItem(LS_KEY)||'0');
   document.getElementById('top-hiscore').textContent=h>0?('ハイスコア：'+h+' 点'):'';
+  refreshTopCards();
 }
 
 /* ============================================================
@@ -598,7 +714,7 @@ function renderDiv(n,d,k){
   const rawN=n, rawD=d*k;
   const g=gcd(rawN,rawD);
   const ansN=rawN/g, ansD=rawD/g;
-  const SQ=Math.min(150,window.innerWidth-120);
+  const SQ=Math.min(138,window.innerWidth-120);
 
   document.getElementById('result-box').innerHTML=
     `<span class="result-num result-num-div">${rawN}</span><div class="frac-line"></div><span class="result-num result-num-div">${rawD}</span>`;
@@ -932,7 +1048,17 @@ function updateStreakBar(){
 
 /* ---- Enterキー対応 ---- */
 document.addEventListener('keydown',e=>{
-  if(e.key==='Enter'){
+  if(e.key!=='Enter') return;
+  const pVisible=document.getElementById('screen-practice').style.display!=='none'
+    &&document.getElementById('p-playing').style.display!=='none';
+  if(pVisible){
+    if(!document.getElementById('p-submit').disabled){submitPractice();}
+    else if(!document.getElementById('p-next').classList.contains('hidden')){nextPractice();}
+    return;
+  }
+  const qVisible=document.getElementById('screen-quiz').style.display!=='none'
+    &&document.getElementById('quiz-playing').style.display!=='none';
+  if(qVisible){
     if(!document.getElementById('submit-btn').disabled){submitAnswer();}
     else if(!document.getElementById('next-btn').classList.contains('hidden')){nextQuestion();}
   }
@@ -957,6 +1083,8 @@ function getTapTarget(){
   if(lastTapInput&&lastTapInput.offsetParent!==null&&!lastTapInput.disabled){
     return lastTapInput;
   }
+  const pAns=document.getElementById('p-ans-n');
+  if(pAns&&pAns.offsetParent!==null&&!pAns.disabled) return pAns;
   return document.getElementById('ans-n');
 }
 function tapNum(ch){
@@ -972,13 +1100,324 @@ function tapBack(){
   t.dispatchEvent(new Event('input',{bubbles:true}));
 }
 function tapNextField(){
-  const ids=['ans-n','ans-d','yak-n','yak-d','inp-n','inp-d','inp-k'];
+  const ids=['p-ans-n','p-ans-d','p-yak-n','p-yak-d','ans-n','ans-d','yak-n','yak-d','inp-n','inp-d','inp-k'];
   const cur=getTapTarget().id;
   const i=Math.max(0,ids.indexOf(cur));
   for(let k=1;k<=ids.length;k++){
     const nx=document.getElementById(ids[(i+k)%ids.length]);
     if(nx&&nx.offsetParent!==null&&!nx.disabled){nx.focus();break;}
   }
+}
+
+/* ============================================================
+   れんしゅう／とっくん（まちがい直し）
+============================================================ */
+const LS_MISTAKES='bunsuuSeisuu.mistakes.v1';
+const LS_STATS='bunsuuSeisuu.stats.v1';
+
+/* ---- 学習の記録（最小限） ---- */
+let stats={solved:0,overcome:0};
+try{
+  const s=JSON.parse(localStorage.getItem(LS_STATS)||'null');
+  if(s){
+    if(typeof s.solved==='number') stats.solved=s.solved;
+    if(typeof s.overcome==='number') stats.overcome=s.overcome;
+  }
+}catch(e){}
+function saveStats(){ try{ localStorage.setItem(LS_STATS,JSON.stringify(stats)); }catch(e){} }
+
+/* ---- 間違いの記録 ---- */
+function loadMistakes(){
+  try{
+    const a=JSON.parse(localStorage.getItem(LS_MISTAKES)||'[]');
+    if(!Array.isArray(a)) return [];
+    return a.filter(q=>q&&q.n>=1&&q.d>=2&&q.k>=1&&(q.op==='mul'||q.op==='div'))
+            .map(q=>({n:q.n,d:q.d,k:q.k,op:q.op}));
+  }catch(e){ return []; }
+}
+function saveMistakes(a){ try{ localStorage.setItem(LS_MISTAKES,JSON.stringify(a)); }catch(e){} }
+function qKey(q){ return q.op+':'+q.n+'/'+q.d+'x'+q.k; }
+function addMistake(q){
+  const a=loadMistakes();
+  if(!a.some(m=>qKey(m)===qKey(q))){
+    a.push({n:q.n,d:q.d,k:q.k,op:q.op});
+    saveMistakes(a);
+  }
+}
+function removeMistake(q){
+  saveMistakes(loadMistakes().filter(m=>qKey(m)!==qKey(q)));
+}
+
+/* ---- 問題オブジェクトの組み立て（genQuestionと同じ答え計算） ---- */
+function buildQ(n,d,k,op){
+  let ansN,ansD;
+  if(op==='mul'){ ansN=n*k; ansD=d; } else { ansN=n; ansD=d*k; }
+  const g=gcd(ansN,ansD);
+  return {n,d,k,op,ansN,ansD,canYak:g>1,yakN:ansN/g,yakD:ansD/g,
+          midG:op==='mul'?gcd(n,k):1};
+}
+function fmtFrac(n,d){ return d===1?(''+n):(n+'/'+d); }
+
+/* ---- トップの とっくんカードと記録表示 ---- */
+function refreshTopCards(){
+  const ms=loadMistakes();
+  const card=document.getElementById('card-review');
+  const desc=document.getElementById('review-desc');
+  const cnt=document.getElementById('review-count');
+  if(ms.length>0){
+    card.disabled=false;
+    card.classList.remove('is-empty');
+    desc.textContent='まちがえた問題を もう一度ときなおそう。';
+    cnt.textContent=ms.length+' 問 のこっているよ';
+  }else{
+    card.disabled=true;
+    card.classList.add('is-empty');
+    desc.textContent='まちがえた問題が出たら、ここでときなおせるよ。';
+    cnt.textContent='まちがいは ないよ';
+  }
+  document.getElementById('top-stats').textContent=
+    (stats.solved>0||stats.overcome>0)
+      ? ('学習の記録：れんしゅう これまで '+stats.solved+' 問 ／ とっくん克服 '+stats.overcome+' 問')
+      : '';
+}
+
+/* ---- れんしゅう／とっくんの状態 ---- */
+let pMode='practice';        /* 'practice' | 'review' */
+let pList=[], pIdx=0, pCur=null;
+let pCorrectCount=0, pRemoved=0;
+
+function setPracticeNavi(face){ document.getElementById('p-navi-img').src=face; }
+
+function startPractice(firstQ){
+  pMode='practice';
+  pList=[];
+  if(firstQ) pList.push(firstQ);
+  while(pList.length<10) pList.push(genQuestion());
+  pIdx=0; pCorrectCount=0; pRemoved=0;
+  document.getElementById('p-title').textContent='れんしゅう';
+  showScreen('practice');
+  document.getElementById('p-result').style.display='none';
+  document.getElementById('p-playing').style.display='';
+  soundStart();
+  servePractice();
+}
+function startPracticeFromLearn(){
+  const inp=getInputs();
+  startPractice(buildQ(inp.n,inp.d,inp.k,learnMode));
+}
+function startReview(){
+  const ms=loadMistakes();
+  if(!ms.length) return;
+  pMode='review';
+  pList=ms.map(m=>buildQ(m.n,m.d,m.k,m.op));
+  pIdx=0; pCorrectCount=0; pRemoved=0;
+  document.getElementById('p-title').textContent='とっくん（まちがい直し）';
+  showScreen('practice');
+  document.getElementById('p-result').style.display='none';
+  document.getElementById('p-playing').style.display='';
+  soundStart();
+  servePractice();
+}
+function restartPractice(){
+  if(pMode==='review') startReview();
+  else startPractice();
+}
+function quitPractice(){ showScreen('top'); }
+
+function updatePracticeProgress(){
+  document.getElementById('p-progress').textContent=
+    pMode==='practice'
+      ? ((pIdx+1)+' / '+pList.length+' 問目')
+      : ('のこり '+(pList.length-pRemoved)+' 問');
+}
+
+function servePractice(){
+  pCur=pList[pIdx];
+  renderPracticeQuestion(pCur);
+  setPracticeNavi(FACE.smile);
+  document.getElementById('p-feedback').innerHTML='';
+  document.getElementById('p-yak-card').style.display='none';
+  document.getElementById('p-yak-fb').textContent='';
+  const nextBtn=document.getElementById('p-next');
+  nextBtn.classList.add('hidden');
+  nextBtn.textContent=(pIdx>=pList.length-1)?'けっかを見る':'つぎの問題へ';
+  document.getElementById('p-submit').disabled=false;
+  document.getElementById('p-yak-btn').disabled=false;
+  ['p-ans-n','p-ans-d'].forEach(id=>{ const e=document.getElementById(id); e.value=''; e.className='ans-input'; e.disabled=false; });
+  ['p-yak-n','p-yak-d'].forEach(id=>{ const e=document.getElementById(id); e.value=''; e.className='yak-input'; e.disabled=false; });
+  updatePracticeProgress();
+  document.getElementById('p-ans-n').focus();
+}
+
+function renderPracticeQuestion(q){
+  const isMul=q.op==='mul';
+  const opBadge=`<span class="op-badge ${isMul?'mul':'div'}">${isMul?'×':'÷'}</span>`;
+  document.getElementById('p-expr').innerHTML=
+    `<div class="quiz-frac"><span>${q.n}</span><div class="quiz-frac-line"></div><span>${q.d}</span></div>
+     ${opBadge}
+     <span>${q.k}</span>
+     <span style="font-size:1.4rem;color:#aaa">=</span>
+     <div class="quiz-frac" style="opacity:.25"><span>?</span><div class="quiz-frac-line"></div><span>?</span></div>`;
+}
+
+function submitPractice(){
+  if(!pCur) return;
+  const an=parseInt(document.getElementById('p-ans-n').value);
+  const ad=parseInt(document.getElementById('p-ans-d').value);
+  if(isNaN(an)||isNaN(ad)){
+    setPracticeNavi(FACE.thinking);
+    document.getElementById('p-feedback').innerHTML='<span class="fb-wrong">答えを入れてね。</span>';
+    return;
+  }
+  const q=pCur;
+  const isRaw=(an===q.ansN&&ad===q.ansD);
+  const isReduced=(an===q.yakN&&ad===q.yakD);
+  document.getElementById('p-submit').disabled=true;
+  if(isReduced){
+    onPracticeCorrect(false);
+  }else if(isRaw&&q.canYak){
+    /* 値は合っている＝正解。約分のひと押しを促す */
+    onPracticeCorrect(true);
+  }else{
+    onPracticeWrong();
+  }
+}
+
+function onPracticeCorrect(needsYak){
+  const q=pCur;
+  document.getElementById('p-ans-n').className='ans-input correct';
+  document.getElementById('p-ans-d').className='ans-input correct';
+  if(pMode==='practice'){
+    stats.solved++; saveStats();
+    pCorrectCount++;
+  }else{
+    removeMistake(q); pRemoved++;
+    stats.overcome++; saveStats();
+    pCorrectCount++;
+  }
+  soundCorrect();
+  if(needsYak){
+    setPracticeNavi(FACE.thinking);
+    document.getElementById('p-feedback').innerHTML=
+      '<span class="fb-correct">せいかい！値は合ってるよ。あと約分もできるよ、やってみよう。</span>';
+    document.getElementById('p-yak-show-n').textContent=q.ansN;
+    document.getElementById('p-yak-show-d').textContent=q.ansD;
+    document.getElementById('p-yak-card').style.display='block';
+    document.getElementById('p-yak-fb').textContent='';
+    document.getElementById('p-yak-n').focus();
+  }else{
+    setPracticeNavi(pMode==='review'?FACE.celebrating:FACE.happy);
+    document.getElementById('p-feedback').innerHTML=
+      pMode==='review'
+        ? '<span class="fb-correct">克服！できてる。すごいじゃん！</span>'
+        : '<span class="fb-correct">できてる。すごいじゃん！</span>';
+    launchConfetti(14,document.getElementById('p-feedback-area'));
+  }
+  updatePracticeProgress();
+  document.getElementById('p-next').classList.remove('hidden');
+}
+
+function onPracticeWrong(){
+  const q=pCur;
+  document.getElementById('p-ans-n').className='ans-input wrong';
+  document.getElementById('p-ans-d').className='ans-input wrong';
+  setPracticeNavi(FACE.encouraging);
+  soundWrong();
+  const ans=fmtFrac(q.yakN,q.yakD);
+  if(pMode==='practice'){
+    stats.solved++; saveStats();
+    addMistake(q);
+    document.getElementById('p-feedback').innerHTML=
+      q.op==='mul'
+        ? '<span class="fb-wrong">おしい！分子に整数をかけるんだったね。答えは '+ans+' だよ。</span>'
+        : '<span class="fb-wrong">おしい！分母に整数をかけるんだったね。答えは '+ans+' だよ。</span>';
+  }else{
+    document.getElementById('p-feedback').innerHTML=
+      '<span class="fb-wrong">おしい！答えは '+ans+' だよ。また後で出るよ。</span>';
+  }
+  document.getElementById('p-next').classList.remove('hidden');
+}
+
+function submitPracticeYakubun(){
+  const q=pCur;
+  if(!q) return;
+  if(document.getElementById('p-yak-card').style.display==='none') return;
+  const yn=parseInt(document.getElementById('p-yak-n').value);
+  const yd=parseInt(document.getElementById('p-yak-d').value);
+  const fb=document.getElementById('p-yak-fb');
+  if(yn===q.yakN&&yd===q.yakD){
+    document.getElementById('p-yak-n').className='yak-input correct';
+    document.getElementById('p-yak-d').className='yak-input correct';
+    document.getElementById('p-yak-btn').disabled=true;
+    setPracticeNavi(FACE.celebrating);
+    fb.className='yak-fb ok';
+    fb.textContent='約分もばっちり！';
+    soundYakubun();
+    launchConfetti(20,document.getElementById('p-yak-card'));
+  }else{
+    document.getElementById('p-yak-n').className='yak-input wrong';
+    document.getElementById('p-yak-d').className='yak-input wrong';
+    const g=gcd(q.ansN,q.ansD);
+    fb.className='yak-fb ng';
+    fb.textContent='もう一度！（ヒント: 最大公約数は '+g+'）';
+  }
+}
+
+function nextPractice(){
+  pIdx++;
+  if(pIdx>=pList.length) finishPractice();
+  else servePractice();
+}
+
+function finishPractice(){
+  document.getElementById('p-playing').style.display='none';
+  document.getElementById('p-result').style.display='';
+  const rimg=document.getElementById('p-res-navi-img');
+  const rtxt=document.getElementById('p-res-navi-text');
+  const big=document.getElementById('p-res-big');
+  const again=document.getElementById('p-res-again');
+  again.style.display='';
+  big.style.fontSize='';
+  if(pMode==='practice'){
+    document.getElementById('p-res-title').textContent='れんしゅうの けっか';
+    big.textContent=pCorrectCount+' / '+pList.length+' 問 せいかい';
+    const ms=loadMistakes().length;
+    document.getElementById('p-res-detail').innerHTML=
+      'せいかい '+pCorrectCount+' 問 ／ まちがい '+(pList.length-pCorrectCount)+' 問'
+      +(ms>0?('<br>とっくんに '+ms+' 問 のこっているよ'):'');
+    again.textContent='もう10問';
+    if(pCorrectCount>=pList.length){
+      rimg.src=FACE.celebrating; rtxt.textContent='全問せいかい！すごいじゃん！';
+      soundNewRecord(); launchConfetti(42,document.getElementById('p-result'));
+    }else if(pCorrectCount>=7){
+      rimg.src=FACE.happy; rtxt.textContent='いい調子！できてるね。';
+      playSound('clear'); launchConfetti(24,document.getElementById('p-result'));
+    }else if(pCorrectCount>=4){
+      rimg.src=FACE.happy; rtxt.textContent='がんばったね。まちがえた問題は「とっくん」でのこしてあるよ。';
+    }else{
+      rimg.src=FACE.encouraging; rtxt.textContent='だいじょうぶ。「しくみを学ぶ」でたしかめてから、またやってみよう。';
+    }
+  }else{
+    const remain=loadMistakes().length;
+    if(remain===0){
+      document.getElementById('p-res-title').textContent='とっくんの けっか';
+      big.textContent='ぜんぶ克服！';
+      big.style.fontSize='2.2rem';
+      document.getElementById('p-res-detail').textContent='まちがえた問題は もうありません';
+      rimg.src=FACE.celebrating; rtxt.textContent='ぜんぶ克服！すごいじゃん！';
+      again.style.display='none';
+      soundNewRecord(); launchConfetti(42,document.getElementById('p-result'));
+    }else{
+      document.getElementById('p-res-title').textContent='とっくんの けっか';
+      big.textContent=pRemoved+' 問 克服';
+      document.getElementById('p-res-detail').textContent='のこり '+remain+' 問。また後でちょうせんしよう。';
+      rimg.src=pRemoved>0?FACE.happy:FACE.encouraging;
+      rtxt.textContent=pRemoved>0?'よくがんばったね。':'だいじょうぶ、また出るからね。';
+      again.textContent='もう一度 とっくん';
+      if(pRemoved>0) playSound('clear');
+    }
+  }
+  refreshTopCards();
 }
 
 /* ---- 初期化 ---- */
