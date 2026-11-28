@@ -183,6 +183,16 @@ h1{font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:.03em;}
 .midstep-card{background:#e3f2fd;border:1.5px solid #42a5f5;border-radius:14px;padding:8px 14px;margin-bottom:.6rem;font-size:.9rem;color:#0d47a1;line-height:1.7;display:none;text-align:left;}
 .midstep-card.div{background:var(--green-tint);border-color:#66bb6a;color:#1b5e20;}
 
+/* ---- 計算前の途中約分チャレンジ ---- */
+.mid-yaku-card{background:#eef7ff;border:1.5px solid #64a8df;border-radius:14px;padding:10px 14px;margin:0 0 .65rem;text-align:left;color:#174b78;}
+.mid-yaku-title{font-weight:700;margin-bottom:5px;}
+.mid-yaku-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;}
+.mid-yaku-input{width:54px;height:42px;font-size:1.15rem;font-weight:700;text-align:center;border:2px solid #8bbce2;border-radius:9px;background:#fff;color:var(--ink);font-family:inherit;}
+.mid-yaku-btn{padding:9px 14px;min-height:42px;border:0;border-radius:9px;background:#2478b9;color:#fff;font-weight:700;font-family:inherit;}
+.mid-yaku-skip{padding:8px 12px;min-height:40px;border:1px solid #a9c8df;border-radius:9px;background:#fff;color:#315d7d;font-weight:700;font-family:inherit;}
+.mid-yaku-feedback{font-size:.9rem;font-weight:700;margin-top:6px;}
+.mid-yaku-card.done{background:#edf8ef;border-color:#81c784;color:#245b2a;}
+.mid-yaku-card.done .mid-yaku-input{border-color:#81c784;background:#f7fff7;}
 /* ---- 約分カード ---- */
 .yakubun-card{background:#fff8e1;border:2px solid #ffa726;border-radius:14px;padding:10px 16px;margin-bottom:.6rem;display:none;text-align:left;}
 .yak-title{font-weight:700;color:var(--amber);margin-bottom:4px;font-size:1rem;}
@@ -368,6 +378,17 @@ h1{font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:.03em;}
           <div class="quiz-q">
             <div class="quiz-q-expr" id="q-expr"></div>
           </div>
+          <div class="mid-yaku-card" id="mid-yaku-card" style="display:none">
+            <div class="mid-yaku-title">計算する前に、約分できるかな？</div>
+            <div id="mid-yaku-prompt">分子と整数を同じ数でわってみよう。</div>
+            <div class="mid-yaku-row">
+              <span>分子：</span><input class="mid-yaku-input" id="mid-yaku-n" type="number" min="1" inputmode="numeric" placeholder="?">
+              <span>整数：</span><input class="mid-yaku-input" id="mid-yaku-k" type="number" min="1" inputmode="numeric" placeholder="?">
+              <button class="mid-yaku-btn" id="mid-yaku-btn" onclick="submitMidYakubun()">たしかめる</button>
+              <button class="mid-yaku-skip" id="mid-yaku-skip" onclick="skipMidYakubun()">あとで</button>
+            </div>
+            <div class="mid-yaku-feedback" id="mid-yaku-fb"></div>
+          </div>
 
           <div class="ans-row">
             <div class="fraction-box">
@@ -443,6 +464,17 @@ h1{font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:.03em;}
       <div class="quiz-left">
         <div class="quiz-q">
           <div class="quiz-q-expr" id="p-expr"></div>
+        </div>
+        <div class="mid-yaku-card" id="p-mid-yaku-card" style="display:none">
+          <div class="mid-yaku-title">計算する前に、約分できるかな？</div>
+          <div id="p-mid-yaku-prompt">分子と整数を同じ数でわってみよう。</div>
+          <div class="mid-yaku-row">
+            <span>分子：</span><input class="mid-yaku-input" id="p-mid-yaku-n" type="number" min="1" inputmode="numeric" placeholder="?">
+            <span>整数：</span><input class="mid-yaku-input" id="p-mid-yaku-k" type="number" min="1" inputmode="numeric" placeholder="?">
+            <button class="mid-yaku-btn" id="p-mid-yaku-btn" onclick="submitPracticeMidYakubun()">たしかめる</button>
+            <button class="mid-yaku-skip" id="p-mid-yaku-skip" onclick="skipPracticeMidYakubun()">あとで</button>
+          </div>
+          <div class="mid-yaku-feedback" id="p-mid-yaku-fb"></div>
         </div>
         <div class="ans-row">
           <div class="fraction-box">
@@ -810,6 +842,7 @@ function backToQuizStart(){
   document.getElementById('feedback').innerHTML='';
   document.getElementById('next-btn').classList.add('hidden');
   document.getElementById('yakubun-card').style.display='none';
+  document.getElementById('mid-yaku-card').style.display='none';
 }
 function quitQuiz(){
   clearInterval(timerID);
@@ -883,6 +916,7 @@ function nextQuestion(){
   setQuizNavi(FACE.smile);
   document.getElementById('feedback').innerHTML='';
   document.getElementById('midstep-card').style.display='none';
+  resetMidYakubun();
   document.getElementById('yakubun-card').style.display='none';
   document.getElementById('yak-fb').textContent='';
   document.getElementById('next-btn').classList.add('hidden');
@@ -895,6 +929,7 @@ function nextQuestion(){
 }
 
 function renderQuestion(q){
+  setupMidYakubun(q,'quiz');
   const isMul=q.op==='mul';
   const opBadge=`<span class="op-badge ${isMul?'mul':'div'}">${isMul?'×':'÷'}</span>`;
   document.getElementById('q-expr').innerHTML=
@@ -903,6 +938,59 @@ function renderQuestion(q){
      <span>${q.k}</span>
      <span style="font-size:1.4rem;color:#aaa">=</span>
      <div class="quiz-frac" style="opacity:.25"><span>?</span><div class="quiz-frac-line"></div><span>?</span></div>`;
+}
+
+function setupMidYakubun(q,mode){
+  const prefix=mode==='quiz'?'mid-yaku':'p-mid-yaku';
+  const card=document.getElementById(prefix+'-card');
+  if(!card) return;
+  const eligible=q && q.op==='mul' && q.midG>1;
+  card.style.display=eligible?'block':'none';
+  card.classList.remove('done');
+  document.getElementById(prefix+'-prompt').textContent=eligible
+    ? `${q.n} と ${q.k} は、どちらも何でわり切れるかな？`
+    : '';
+  document.getElementById(prefix+'-n').value='';
+  document.getElementById(prefix+'-k').value='';
+  document.getElementById(prefix+'-n').disabled=false;
+  document.getElementById(prefix+'-k').disabled=false;
+  document.getElementById(prefix+'-btn').disabled=false;
+  document.getElementById(prefix+'-skip').disabled=false;
+  document.getElementById(prefix+'-fb').textContent='';
+}
+function resetMidYakubun(){
+  const card=document.getElementById('mid-yaku-card');
+  if(card) card.style.display='none';
+}
+function checkMidYakubun(mode){
+  const q=mode==='quiz'?currentQ:pCur;
+  if(!q || q.op!=='mul' || q.midG<=1) return;
+  const prefix=mode==='quiz'?'mid-yaku':'p-mid-yaku';
+  const n=Number(document.getElementById(prefix+'-n').value);
+  const k=Number(document.getElementById(prefix+'-k').value);
+  const fb=document.getElementById(prefix+'-fb');
+  if(n===q.n/q.midG && k===q.k/q.midG){
+    const card=document.getElementById(prefix+'-card');
+    card.classList.add('done');
+    document.getElementById(prefix+'-prompt').innerHTML=
+      `<b>${q.n} / ${q.midG} = ${n}</b>、<b>${q.k} / ${q.midG} = ${k}</b><br>だから、${n}/${q.d} × ${k} にして計算できるよ！`;
+    document.getElementById(prefix+'-n').disabled=true;
+    document.getElementById(prefix+'-k').disabled=true;
+    document.getElementById(prefix+'-btn').disabled=true;
+    document.getElementById(prefix+'-skip').disabled=true;
+    fb.textContent='途中約分できたね！この形から答えを出してみよう。';
+    soundYakubun();
+  }else{
+    fb.textContent='もう一度！分子と整数を、同じ数でわるよ。';
+  }
+}
+function submitMidYakubun(){checkMidYakubun('quiz');}
+function submitPracticeMidYakubun(){checkMidYakubun('practice');}
+function skipMidYakubun(){
+  document.getElementById('mid-yaku-card').style.display='none';
+}
+function skipPracticeMidYakubun(){
+  document.getElementById('p-mid-yaku-card').style.display='none';
 }
 
 function submitAnswer(){
@@ -1233,6 +1321,7 @@ function updatePracticeProgress(){
 
 function servePractice(){
   pCur=pList[pIdx];
+  setupMidYakubun(pCur,'practice');
   renderPracticeQuestion(pCur);
   setPracticeNavi(FACE.smile);
   document.getElementById('p-feedback').innerHTML='';
