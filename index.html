@@ -1033,7 +1033,7 @@ function submitAnswer(){
     updateStreakBar();
 
     /* 途中計算ヒント（かけ算で途中約分できる場合） */
-    if(q.op==='mul'&&q.midG>1){
+    if(q.op==='mul'&&q.midG>1&&!document.getElementById('mid-yaku-card').classList.contains('done')){
       const mc=document.getElementById('midstep-card');
       mc.className='midstep-card';
       const mn=q.n/q.midG, mk=q.k/q.midG;
